@@ -1,0 +1,39 @@
+# Builds and tests the demonstration's stubs. Each stub is a Gradle project of its own; PR-18 adds
+# centre-stub to the matrix. Also runs when docs/contracts changes, because the stubs' tests read the
+# contracts.
+name: stubs
+
+on:
+  push:
+    branches: [main, demo]
+    paths:
+      - 'stubs/**'
+      - 'docs/contracts/**'
+      - '.github/workflows/stubs.yml'
+  pull_request:
+    paths:
+      - 'stubs/**'
+      - 'docs/contracts/**'
+      - '.github/workflows/stubs.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        stub: [hmis-stub]
+    defaults:
+      run:
+        working-directory: stubs/${{ matrix.stub }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      # Also validates the Gradle wrapper jar against Gradle's published checksums.
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew build

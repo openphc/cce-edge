@@ -1,0 +1,29 @@
+# ==============================================================================
+# hmis-stub — configuration
+# ==============================================================================
+# One stub per facility. Every key is in StubProperties; these are set per facility, from the
+# environment (an environment variable names a key in capitals, with _ for .):
+#
+#   stub.participantId             STUB_PARTICIPANTID: this facility's subscriber id
+#   stub.onixUrl                   STUB_ONIXURL: its ONIX, as the stub reaches it (callers)
+#   stub.publicOnixUrl             STUB_PUBLICONIXURL: its ONIX, as the network reaches it
+#   stub.counterParty.id           STUB_COUNTERPARTY_ID
+#   stub.counterParty.publicOnixUrl STUB_COUNTERPARTY_PUBLICONIXURL
+#   stub.counterParty.stubUrl      STUB_COUNTERPARTY_STUBURL: optional; the other facility's stub
+#   stub.patient.enabled           STUB_PATIENT_ENABLED: AT-9 (a), default false
+# ==============================================================================
+
+spring:
+  application:
+    name: hmis-stub
+  main:
+    banner-mode: off
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
