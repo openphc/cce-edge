@@ -49,6 +49,9 @@ dependencies {
     testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
     testImplementation 'org.testcontainers:testcontainers-postgresql'
     testRuntimeOnly 'org.postgresql:postgresql'
+    // PlanRulesTest checks the example plans against contracts/schemas/plan-definition.schema.json
+    // (draft 2020-12), as the converter's tests check the hand-off event. The converter's version.
+    testImplementation 'com.networknt:json-schema-validator:3.0.9'
     // Gradle 9 no longer puts the JUnit Platform launcher on the test classpath itself.
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }

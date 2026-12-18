@@ -135,7 +135,8 @@ One PostgreSQL schema, created by Flyway from the edge's own migrations (C-4).
 
 - the C-11 index;
 - `ALTER TABLE deviation ADD COLUMN reported_at TIMESTAMPTZ`;
-- the two new tables.
+- the two new tables;
+- a trigger on `step_instance` that keeps a step's completion when a stale write would undo it (D-33).
 
 ## 6. How a referral is tracked
 

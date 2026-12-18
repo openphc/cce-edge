@@ -97,7 +97,7 @@ The `received` step of the demonstration plan:
     "name": "received",
     "condition": {
       "language": "text/jsonlogic",
-      "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_confirm\",\"on_status\",\"on_update\"]]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"ROUTINE\"]},{\"!\":[{\"var\":\"event.urgency\"}]}]}]}"
+      "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_confirm\",\"on_status\",\"on_update\"]]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"ROUTINE\"]},{\"!\":[{\"var\":\"event.urgency\"}]},false]}]}"
     }
   } ],
   "relatedAction": [ {
@@ -122,7 +122,8 @@ The expression from the example above, laid out:
   { "in": [ { "var": "event.action" }, [ "on_confirm", "on_status", "on_update" ] ] },
   { "or": [
     { "==": [ { "var": "event.urgency" }, "ROUTINE" ] },
-    { "!": [ { "var": "event.urgency" } ] }
+    { "!": [ { "var": "event.urgency" } ] },
+    false
   ] }
 ] }
 ```
@@ -131,6 +132,7 @@ The expression from the example above, laid out:
 - An expression that fails while running counts as `false`. This is how the evaluator already behaves.
 - Every condition starts by testing the side of the referral the plan tracks, here `SEEKER` (P-9).
 - Every condition of the referral plans ends by testing the urgency, here `ROUTINE` or none (D-29).
+- Every `or` ends with `false` (P-8). The matcher's library returns an `or`'s last operand unevaluated when no operand is true, and an unevaluated expression counts as true. A last `false` is returned as itself, so the `or` is false, as JSON logic specifies (D-32).
 
 ## 4. Rules
 
@@ -146,7 +148,7 @@ The rules below are the edge's own. `contracts/tools/check.py` applies them, and
 | P-4 | A step has at most one `relatedAction`, whose `actionId` names another step of the plan. The links have no loop, and every step that has one can be reached from the entry step by following them |
 | P-5 | A step with `relatedAction` is required. The matcher creates a step ahead of its event only when the step is required, so an optional step with a deadline would never be judged |
 | P-7 | `offsetDuration` is a whole number of minutes, hours, days or weeks: `unit` and `code` are `min`, `h`, `d` or `wk`. It is between 1 minute and 366 days. The matcher also accepts months and years, but they are refused here because their length varies |
-| P-8 | The condition is a JSON object. It uses only the operators `var`, `==`, `!=`, `and`, `or`, `!`, `in` and `if`. Every `var` is `event.` followed by a field of the hand-off event |
+| P-8 | The condition is a JSON object. It uses only the operators `var`, `==`, `!=`, `and`, `or`, `!`, `in` and `if`. Every `var` is `event.` followed by a field of the hand-off event. Every `or` ends with the literal `false` (D-32) |
 | P-9 | Every condition is an `and` whose first part is `{"==": [{"var": "event.role"}, <role>]}`, with the same role, `SEEKER` or `PROVIDER`, in every step |
 | P-10 | No step's `relatedAction` names a terminal step |
 | P-11 | Every step with `relatedAction` has `cce-edge-deviation-type` and `cce-edge-severity`. These two, and `tolerance-days`, appear on no other step |

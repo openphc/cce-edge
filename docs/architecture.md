@@ -171,7 +171,7 @@ Controls for R-27, by layer:
 
 | Layer | Control |
 |---|---|
-| ONIX | The audit fields file in `selective` mode exports only coordination fields: ids, action, state, urgency, codes ([beckn-cce-converter.md](beckn-cce-converter.md) section 7). If the file is not applied, ONIX exports messages in full to the converter, inside the installation, which is acceptable (D-26) |
+| ONIX | The audit fields file in `selective` mode exports only coordination fields: ids, action, state, urgency, codes ([beckn-cce-converter.md](beckn-cce-converter.md) section 7). If the file is not applied, ONIX exports messages in full to the converter, inside the installation, which is acceptable (D-26). At log level `info`, ONIX's own log holds every request body, patient data included, which is also acceptable: the logs stay in the installation (D-34) |
 | Converter | Builds the hand-off event from a fixed list of fields, and never forwards, stores or logs a record body (CR-11) |
 | Matcher | `subject` is the referral's contract id, a random UUID issued by the HMIS, not a patient identifier (D-2). `matcher_event_log.data` holds the hand-off event, which carries only allow-listed fields |
 | Sygnal messages | A deviation report carries the referral id, participant ids, state codes, severity and an evidence hash (R-27) |

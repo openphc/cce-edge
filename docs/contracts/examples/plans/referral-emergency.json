@@ -68,7 +68,7 @@
           "name": "received",
           "condition": {
             "language": "text/jsonlogic",
-            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_confirm\",\"on_status\",\"on_update\"]]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]}]}]}"
+            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_confirm\",\"on_status\",\"on_update\"]]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]},false]}]}"
           }
         }
       ],
@@ -121,7 +121,7 @@
           "name": "accepted",
           "condition": {
             "language": "text/jsonlogic",
-            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"or\":[{\"in\":[{\"var\":\"event.lifecycleState\"},[\"BOOKING_CONFIRMED\",\"ATTENDED\",\"NO_SHOW\",\"CLOSED\"]]},{\"==\":[{\"var\":\"event.contractStatus\"},\"COMPLETE\"]}]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]}]}]}"
+            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"or\":[{\"in\":[{\"var\":\"event.lifecycleState\"},[\"BOOKING_CONFIRMED\",\"ATTENDED\",\"NO_SHOW\",\"CLOSED\"]]},{\"==\":[{\"var\":\"event.contractStatus\"},\"COMPLETE\"]},false]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]},false]}]}"
           }
         }
       ],
@@ -174,7 +174,7 @@
           "name": "attended",
           "condition": {
             "language": "text/jsonlogic",
-            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"or\":[{\"in\":[{\"var\":\"event.lifecycleState\"},[\"ATTENDED\",\"CLOSED\"]]},{\"==\":[{\"var\":\"event.contractStatus\"},\"COMPLETE\"]}]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]}]}]}"
+            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"or\":[{\"in\":[{\"var\":\"event.lifecycleState\"},[\"ATTENDED\",\"CLOSED\"]]},{\"==\":[{\"var\":\"event.contractStatus\"},\"COMPLETE\"]},false]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]},false]}]}"
           }
         }
       ],
@@ -219,7 +219,7 @@
           "name": "completed",
           "condition": {
             "language": "text/jsonlogic",
-            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"or\":[{\"==\":[{\"var\":\"event.lifecycleState\"},\"CLOSED\"]},{\"==\":[{\"var\":\"event.contractStatus\"},\"COMPLETE\"]}]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]}]}]}"
+            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"or\":[{\"==\":[{\"var\":\"event.lifecycleState\"},\"CLOSED\"]},{\"==\":[{\"var\":\"event.contractStatus\"},\"COMPLETE\"]},false]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]},false]}]}"
           }
         }
       ]
@@ -248,7 +248,7 @@
           "name": "no_show",
           "condition": {
             "language": "text/jsonlogic",
-            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"==\":[{\"var\":\"event.lifecycleState\"},\"NO_SHOW\"]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]}]}]}"
+            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"==\":[{\"var\":\"event.lifecycleState\"},\"NO_SHOW\"]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]},false]}]}"
           }
         }
       ]
@@ -281,7 +281,7 @@
           "name": "declined",
           "condition": {
             "language": "text/jsonlogic",
-            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.lifecycleState\"},[\"CANCELLED\",\"PROVIDER_CANCELLED\"]]},{\"or\":[{\"==\":[{\"var\":\"event.action\"},\"on_confirm\"]},{\"and\":[{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"in\":[{\"var\":\"event.reasonCode\"},[\"TARGET_REFUSED\",\"REFERRAL_REFUSED\"]]}]}]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]}]}]}"
+            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.lifecycleState\"},[\"CANCELLED\",\"PROVIDER_CANCELLED\"]]},{\"or\":[{\"==\":[{\"var\":\"event.action\"},\"on_confirm\"]},{\"and\":[{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"in\":[{\"var\":\"event.reasonCode\"},[\"TARGET_REFUSED\",\"REFERRAL_REFUSED\"]]}]},false]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]},false]}]}"
           }
         }
       ]
@@ -314,7 +314,7 @@
           "name": "cancelled",
           "condition": {
             "language": "text/jsonlogic",
-            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"or\":[{\"and\":[{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"in\":[{\"var\":\"event.lifecycleState\"},[\"CANCELLED\",\"PROVIDER_CANCELLED\",\"WITHDRAWN\",\"REVOKED\",\"LAPSED\"]]},{\"!\":[{\"in\":[{\"var\":\"event.reasonCode\"},[\"TARGET_REFUSED\",\"REFERRAL_REFUSED\"]]}]}]},{\"and\":[{\"==\":[{\"var\":\"event.action\"},\"cancel\"]},{\"==\":[{\"var\":\"event.direction\"},\"SENT\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]}]}]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]}]}]}"
+            "expression": "{\"and\":[{\"==\":[{\"var\":\"event.role\"},\"SEEKER\"]},{\"or\":[{\"and\":[{\"==\":[{\"var\":\"event.direction\"},\"RECEIVED\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]},{\"in\":[{\"var\":\"event.action\"},[\"on_status\",\"on_update\"]]},{\"in\":[{\"var\":\"event.lifecycleState\"},[\"CANCELLED\",\"PROVIDER_CANCELLED\",\"WITHDRAWN\",\"REVOKED\",\"LAPSED\"]]},{\"!\":[{\"in\":[{\"var\":\"event.reasonCode\"},[\"TARGET_REFUSED\",\"REFERRAL_REFUSED\"]]}]}]},{\"and\":[{\"==\":[{\"var\":\"event.action\"},\"cancel\"]},{\"==\":[{\"var\":\"event.direction\"},\"SENT\"]},{\"==\":[{\"var\":\"event.outcome\"},\"ACK\"]}]},false]},{\"or\":[{\"==\":[{\"var\":\"event.urgency\"},\"EMERGENCY\"]},{\"!\":[{\"var\":\"event.urgency\"}]},false]}]}"
           }
         }
       ]

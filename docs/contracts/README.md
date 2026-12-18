@@ -29,4 +29,4 @@ It needs `jsonschema` 4.x and `PyYAML`, and it checks:
 5. the Sygnal examples against the pinned Sygnal v0.9 request schemas, and that the `on_flag` example answers the flag example with its `messageId` and `transactionId` (section 3.2 of [sygnal-exchange.md](../sygnal-exchange.md));
 6. that the audit fields file is in `selective` mode and lists, for each hand-off action, exactly the message paths the converter reads.
 
-The script's JSON logic evaluator implements only the operators P-8 allows. The matcher evaluates with Apache Johnzon; that the two agree on `null` is assumption A-6, which the edge's tests of the referral plans cover in the build.
+The script's JSON logic evaluator implements only the operators P-8 allows. The matcher evaluates with Apache Johnzon; that the two agree on `null` is assumption A-6, which the edge's tests of the referral plans cover in the build. They do not agree on an `or` whose operands are all false, so every `or` ends with `false` (D-32).
