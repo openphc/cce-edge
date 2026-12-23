@@ -179,6 +179,9 @@ public class RecordFilterTest {
     public static EdgeProperties properties(String participantId, List<String> handoffActions) {
         return new EdgeProperties(participantId, "http://onix:8080/sygnal/caller",
                 new EdgeProperties.Onix(Duration.ofSeconds(10)),
+                new EdgeProperties.Network("test.example.org/test_network_registry"),
+                new EdgeProperties.Registry("http://registry/dedi", Duration.ofSeconds(5), Duration.ofHours(1)),
+                new EdgeProperties.Outbox(Duration.ofSeconds(5), 20, Duration.ofHours(1)),
                 new EdgeProperties.Converter(4317, handoffActions, 5, Duration.ofMillis(500)));
     }
 

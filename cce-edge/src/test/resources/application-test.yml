@@ -3,6 +3,14 @@ cce:
     participantId: hmis-a.example.org
     # Nothing listens there: the tests that post to ONIX make clients of their own.
     onixCallerUrl: http://127.0.0.1:9/sygnal/caller
+    network:
+      id: test.example.org/test_network_registry
+    # Nothing listens there either: OutboxSenderIT sets its own.
+    registry:
+      url: http://127.0.0.1:9/registry/dedi
+    # The sender runs a day after start, so never in a test: tests run it themselves.
+    outbox:
+      interval: P1D
     converter:
       # A free port, so a test run never clashes with an ONIX or another edge on 4317.
       otlpPort: 0

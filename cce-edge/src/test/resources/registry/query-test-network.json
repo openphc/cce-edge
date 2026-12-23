@@ -1,0 +1,166 @@
+{
+  "message": "ok",
+  "data": {
+    "namespace_id": "did:web:registry.example.org:test",
+    "namespace_name": "test_network",
+    "registry_name": "test_network_registry",
+    "registry_id": "reg-1",
+    "meta": {},
+    "created_by": "did:web:registry.example.org",
+    "created_at": "2026-12-18T04:17:21.919Z",
+    "updated_at": "2026-12-18T04:21:21.093Z",
+    "total_records": 5,
+    "records": [
+      {
+        "details": {
+          "subscriber_id": "hmis-a.example.org",
+          "url": "https://a.example.org/sygnal/receiver",
+          "type": "BAP",
+          "domain": "Health",
+          "countries": [
+            "IND"
+          ],
+          "signing_public_key": "<public key>",
+          "encr_public_key": "<public key>"
+        },
+        "id": "rec-hmis_a",
+        "digest": "0x00",
+        "record_name": "hmis_a",
+        "record_id": "rec-hmis_a",
+        "description": "hmis_a",
+        "genesis": "2026-12-18T04:13:48.047Z",
+        "created_at": "2026-12-18T04:13:48.183Z",
+        "updated_at": "2026-12-18T04:13:51.136Z",
+        "valid_till": "",
+        "latest": true,
+        "created_by": "did:web:registry.example.org",
+        "version_count": 1,
+        "version": "0x00",
+        "ttl": 600,
+        "stringified_blob": null,
+        "meta": {},
+        "state": "live"
+      },
+      {
+        "details": {
+          "subscriber_id": "hmis-b.example.org",
+          "url": "https://b.example.org/sygnal/receiver",
+          "type": "BPP",
+          "domain": "Health",
+          "countries": [
+            "IND"
+          ],
+          "signing_public_key": "<public key>",
+          "encr_public_key": "<public key>"
+        },
+        "id": "rec-hmis_b",
+        "digest": "0x00",
+        "record_name": "hmis_b",
+        "record_id": "rec-hmis_b",
+        "description": "hmis_b",
+        "genesis": "2026-12-18T04:13:48.047Z",
+        "created_at": "2026-12-18T04:13:48.183Z",
+        "updated_at": "2026-12-18T04:13:51.136Z",
+        "valid_till": "",
+        "latest": true,
+        "created_by": "did:web:registry.example.org",
+        "version_count": 1,
+        "version": "0x00",
+        "ttl": 600,
+        "stringified_blob": null,
+        "meta": {},
+        "state": "live"
+      },
+      {
+        "details": {
+          "subscriber_id": "centre.example.org",
+          "url": "https://centre.example.org/sygnal/receiver",
+          "type": "BAP",
+          "domain": "Health",
+          "countries": [
+            "IND"
+          ],
+          "signing_public_key": "<public key>",
+          "encr_public_key": "<public key>"
+        },
+        "id": "rec-centre",
+        "digest": "0x00",
+        "record_name": "centre",
+        "record_id": "rec-centre",
+        "description": "centre",
+        "genesis": "2026-12-18T04:13:48.047Z",
+        "created_at": "2026-12-18T04:13:48.183Z",
+        "updated_at": "2026-12-18T04:13:51.136Z",
+        "valid_till": "",
+        "latest": true,
+        "created_by": "did:web:registry.example.org",
+        "version_count": 1,
+        "version": "0x00",
+        "ttl": 600,
+        "stringified_blob": null,
+        "meta": {},
+        "state": "live"
+      },
+      {
+        "details": {
+          "subscriber_id": "hmis-c.example.org",
+          "url": "https://c.example.org/sygnal/receiver",
+          "type": "BAP",
+          "domain": "Health",
+          "countries": [
+            "IND"
+          ],
+          "signing_public_key": "<public key>",
+          "encr_public_key": "<public key>"
+        },
+        "id": "rec-hmis_c",
+        "digest": "0x00",
+        "record_name": "hmis_c",
+        "record_id": "rec-hmis_c",
+        "description": "hmis_c",
+        "genesis": "2026-12-18T04:13:48.047Z",
+        "created_at": "2026-12-18T04:13:48.183Z",
+        "updated_at": "2026-12-18T04:13:51.136Z",
+        "valid_till": "",
+        "latest": true,
+        "created_by": "did:web:registry.example.org",
+        "version_count": 1,
+        "version": "0x00",
+        "ttl": 600,
+        "stringified_blob": null,
+        "meta": {},
+        "state": "revoked"
+      },
+      {
+        "details": {
+          "subscriber_id": "hmis-d.example.org",
+          "url": "",
+          "type": "BAP",
+          "domain": "Health",
+          "countries": [
+            "IND"
+          ],
+          "signing_public_key": "<public key>",
+          "encr_public_key": "<public key>"
+        },
+        "id": "rec-hmis_d",
+        "digest": "0x00",
+        "record_name": "hmis_d",
+        "record_id": "rec-hmis_d",
+        "description": "hmis_d",
+        "genesis": "2026-12-18T04:13:48.047Z",
+        "created_at": "2026-12-18T04:13:48.183Z",
+        "updated_at": "2026-12-18T04:13:51.136Z",
+        "valid_till": "",
+        "latest": true,
+        "created_by": "did:web:registry.example.org",
+        "version_count": 1,
+        "version": "0x00",
+        "ttl": 600,
+        "stringified_blob": null,
+        "meta": {},
+        "state": "live"
+      }
+    ]
+  }
+}

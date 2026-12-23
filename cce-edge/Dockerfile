@@ -9,8 +9,10 @@
 #
 # The image holds no configuration of its own (N-7). The database comes from DB_HOST, DB_PORT, DB_NAME,
 # DB_USERNAME and DB_PASSWORD; DB_PASSWORD has no default, and neither have CCE_EDGE_PARTICIPANT_ID,
-# the served facility's subscriber id, and CCE_EDGE_ONIX_CALLER_URL, the Sygnal caller module of the
-# installation's ONIX. Every other key of application.yml can be set the same way.
+# the served facility's subscriber id; CCE_EDGE_ONIX_CALLER_URL, the Sygnal caller module of the
+# installation's ONIX; CCE_EDGE_NETWORK_ID, the network and its registry, as <namespace>/<registry>;
+# and CCE_EDGE_REGISTRY_URL, the DeDi service. Every other key of application.yml can be set the same
+# way.
 # The edge needs no Kafka broker (R-7).
 # ==============================================================================
 FROM eclipse-temurin:21-jre-alpine

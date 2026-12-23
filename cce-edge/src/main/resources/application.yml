@@ -10,7 +10,8 @@
 # No spring.kafka.* or cce.kafka.* keys: the edge has no broker (C-12, R-7).
 #
 # Keys and credentials come from the environment, never from this file (N-7): DB_PASSWORD and
-# CCE_EDGE_PARTICIPANT_ID have no default.
+# CCE_EDGE_PARTICIPANT_ID, CCE_EDGE_ONIX_CALLER_URL, CCE_EDGE_NETWORK_ID and CCE_EDGE_REGISTRY_URL
+# have no default.
 # ==============================================================================
 
 server:
@@ -77,6 +78,21 @@ cce:
     onix:
       # The wait for a connection to ONIX and for its answer to a Sygnal message.
       callTimeout: ${CCE_EDGE_ONIX_CALL_TIMEOUT:PT10S}
+    network:
+      # The networkId of the Sygnal messages, and the network's registry, as <namespace>/<registry>,
+      # where counter-parties are found (D-36). Required, and empty when unset, as participantId.
+      id: ${CCE_EDGE_NETWORK_ID:}
+    registry:
+      # The DeDi service, such as https://fabric.nfh.global/registry/dedi. The outbox sender reads
+      # <url>/query/<network.id> (C-15, D-36). Required, and empty when unset, as participantId.
+      url: ${CCE_EDGE_REGISTRY_URL:}
+      timeout: ${CCE_EDGE_REGISTRY_TIMEOUT:PT5S}
+      cacheTtl: ${CCE_EDGE_REGISTRY_CACHE_TTL:PT1H}
+    # The outbox sender (sygnal-exchange.md section 5).
+    outbox:
+      interval: ${CCE_EDGE_OUTBOX_INTERVAL:PT5S}
+      maxAttempts: ${CCE_EDGE_OUTBOX_MAX_ATTEMPTS:20}
+      maxBackoff: ${CCE_EDGE_OUTBOX_MAX_BACKOFF:PT1H}
     # The audit converter (beckn-cce-converter.md section 8). handoffActions keeps its default.
     converter:
       # OTLP over gRPC from the installation's ONIX only (CR-1).

@@ -44,12 +44,18 @@ The services' own tests run in their own repositories, not here. The edge's test
 
 ## Running
 
-The edge needs PostgreSQL and nothing else: no Kafka broker. It builds its schema in an empty database at start, from `src/main/resources/db/edge`. Configuration comes only from the environment. Three variables have no default, and the edge doesn't start without them: `DB_PASSWORD`; `CCE_EDGE_PARTICIPANT_ID`, the subscriber id of the facility the installation serves; and `CCE_EDGE_ONIX_CALLER_URL`, the Sygnal caller module of the installation's ONIX, which the edge sends its Sygnal messages through.
+The edge needs PostgreSQL and nothing else: no Kafka broker. It builds its schema in an empty database at start, from `src/main/resources/db/edge`. Configuration comes only from the environment. Five variables have no default, and the edge doesn't start without them:
+
+- `DB_PASSWORD`;
+- `CCE_EDGE_PARTICIPANT_ID`, the subscriber id of the facility the installation serves;
+- `CCE_EDGE_ONIX_CALLER_URL`, the Sygnal caller module of the installation's ONIX, which the edge sends its Sygnal messages through;
+- `CCE_EDGE_NETWORK_ID`, the network, whose registry lists the facilities the edge sends flags to, as `<namespace>/<registry>`;
+- `CCE_EDGE_REGISTRY_URL`, the DeDi service that holds that registry, such as `https://fabric.nfh.global/registry/dedi`.
 
 ```
 ./gradlew bootJar
 docker build -t cce-edge .
-docker run -p 8090:8090 -p 4317:4317 -e DB_HOST=<host> -e DB_PASSWORD=<password> -e CCE_EDGE_PARTICIPANT_ID=<subscriber id> -e CCE_EDGE_ONIX_CALLER_URL=<ONIX Sygnal caller> cce-edge
+docker run -p 8090:8090 -p 4317:4317 -e DB_HOST=<host> -e DB_PASSWORD=<password> -e CCE_EDGE_PARTICIPANT_ID=<subscriber id> -e CCE_EDGE_ONIX_CALLER_URL=<ONIX Sygnal caller> -e CCE_EDGE_NETWORK_ID=<namespace>/<registry> -e CCE_EDGE_REGISTRY_URL=<DeDi service> cce-edge
 ```
 
 `DB_PORT`, `DB_NAME` and `DB_USERNAME` default to `5432`, `ccedb` and `cce_user`. The other keys are in `src/main/resources/application.yml`. `GET /actuator/health` answers once the application has started.
